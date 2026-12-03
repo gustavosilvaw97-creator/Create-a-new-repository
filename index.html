@@ -148,13 +148,43 @@ footer .big{font-size:clamp(34px,5vw,64px);line-height:1.02;font-weight:400}
 footer .meta{display:flex;justify-content:space-between;gap:20px;margin-top:48px;color:var(--mu);font-size:13px;flex-wrap:wrap}
 @media(max-width:900px){nav{display:none}.hero-top,.split{grid-template-columns:1fr}.radar{justify-content:flex-start}.points{grid-template-columns:repeat(2,1fr)}.mats,.notes{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.hot{width:28px;height:28px;font-size:11px}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}section{padding:64px 0}}
+.gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:32px 24px;text-align:center;background:linear-gradient(rgba(8,10,12,.72),rgba(8,10,12,.94)),url(./poster-1.jpg) center/cover no-repeat,var(--bg);transition:opacity .8s,visibility .8s}
+.gate[hidden]{display:none}
+.gate.out{opacity:0;visibility:hidden}
+.gate-in{max-width:520px}
+.gate .eyebrow{justify-content:center}
+.gate-t{font-size:clamp(48px,11vw,92px);line-height:1;font-weight:400;letter-spacing:-.02em;margin:22px 0 12px}
+.gate p{color:#d6d8db;font-size:17px}
+.gate .btn.p{margin-top:34px;min-height:52px;padding:0 28px;font-size:16px}
+.gate-skip{display:block;margin:14px auto 0;min-height:44px;padding:0 12px;background:none;border:0;color:var(--mu);font-family:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.gate-by{display:block;margin-top:36px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.gate-skip:focus-visible,.snd:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.gated{overflow:hidden}
+body.gated h1 .w{animation-play-state:paused}
+.snd{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.snd[hidden]{display:none}
+.snd svg{width:20px;height:20px}
+.snd .s-off{display:none}
+.snd[aria-pressed="false"]{color:var(--mu)}
+.snd[aria-pressed="false"] .s-on{display:none}
+.snd[aria-pressed="false"] .s-off{display:block}
 </style>
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Abertura da apresentação" hidden><div class="gate-in">
+  <div class="eyebrow">Itapuranga · Goiás</div>
+  <div class="gate-t">Radar</div>
+  <p>Apresentação do projeto de fachada.</p>
+  <button class="btn p" id="gateGo">Entrar na apresentação</button>
+  <button class="gate-skip" id="gateMute">Entrar sem som</button>
+  <span class="gate-by">Por Oficina OLLI</span>
+</div></div>
+<audio id="bgm" src="./trilha-radar.mp3" loop preload="none"></audio>
 <div class="prog" id="prog"></div>
 <header><div class="wrap bar">
   <div class="brand"><svg class="logo" viewBox="0 0 2420 1790" role="img" aria-label="Oficina OLLI"><path fill="#ffcc00" d="M 1.25 1 L 234.609375 1 L 234.609375 1351.128906 C 234.609375 1462.835938 325.320312 1553.546875 437.066406 1553.546875 L 762.445312 1553.546875 L 762.445312 1786.90625 L 1.25 1786.90625 Z M 630.117188 234.359375 C 737.570312 239.203125 823.320312 327.953125 823.320312 436.558594 L 823.320312 1786.90625 L 1056.679688 1786.90625 L 1056.679688 1 L 295.484375 1 L 295.484375 234.359375 Z M 630.117188 234.359375 "/><g fill="currentColor" transform="translate(1260,-591)"><path d="M 245.992188 1885.558594 C 290.148438 1885.558594 330.957031 1896.417969 368.410156 1918.242188 C 405.667969 1940.878906 435.511719 1970.925781 457.945312 2008.382812 C 479.972656 2046.144531 490.933594 2087.15625 490.933594 2131.617188 C 490.933594 2175.875 479.972656 2216.886719 457.945312 2254.746094 C 435.308594 2292.507812 405.464844 2322.351562 368.410156 2344.480469 C 331.363281 2366.613281 290.554688 2377.675781 245.992188 2377.675781 C 231.070312 2377.675781 216.65625 2376.457031 202.648438 2374.125 C 188.738281 2371.6875 175.238281 2368.136719 162.449219 2363.261719 C 149.554688 2358.390625 136.667969 2352.097656 123.773438 2344.378906 C 105.300781 2333.417969 88.648438 2320.628906 73.832031 2306.011719 C 58.910156 2291.289062 45.710938 2274.035156 34.242188 2254.242188 C 12.214844 2216.480469 1.25 2175.671875 1.25 2131.617188 C 1.25 2087.96875 12.214844 2046.957031 34.242188 2008.382812 C 45 1989.808594 57.792969 1972.957031 72.914062 1957.828125 C 87.941406 1942.804688 104.894531 1929.613281 123.773438 1918.242188 C 160.625 1896.417969 201.328125 1885.558594 245.992188 1885.558594 Z M 245.890625 1944.632812 C 213 1944.632812 181.941406 1952.957031 152.804688 1969.605469 C 123.46875 1987.472656 100.730469 2010.410156 84.691406 2038.53125 C 67.636719 2066.75 59.109375 2097.710938 59.109375 2131.617188 C 59.109375 2165.519531 67.636719 2196.480469 84.691406 2224.703125 C 100.933594 2253.222656 123.671875 2275.964844 152.804688 2293.015625 C 181.535156 2310.070312 212.59375 2318.597656 245.890625 2318.597656 C 279.695312 2318.597656 310.957031 2310.070312 339.890625 2293.015625 C 368.515625 2276.367188 391.050781 2253.628906 407.496094 2224.703125 C 423.734375 2196.277344 431.859375 2165.320312 431.859375 2131.617188 C 431.859375 2106.035156 427.1875 2081.875 417.847656 2059.035156 C 408.714844 2037.109375 395.414062 2017.316406 377.75 1999.652344 C 359.886719 1981.785156 339.890625 1968.085938 317.960938 1958.644531 C 294.3125 1949.304688 270.355469 1944.632812 245.890625 1944.632812 "/><path d="M 528.210938 1903.214844 L 587.898438 1903.214844 L 587.898438 2300.324219 L 722.90625 2300.324219 L 722.90625 2360.015625 L 528.210938 2360.015625 Z M 528.210938 1903.214844 "/><path d="M 996.992188 1903.214844 L 1056.679688 1903.214844 L 1056.679688 2360.015625 L 996.992188 2360.015625 Z M 996.992188 1903.214844 "/><path d="M 758.175781 1903.214844 L 817.863281 1903.214844 L 817.863281 2300.324219 L 952.867188 2300.324219 L 952.867188 2360.015625 L 758.175781 2360.015625 Z M 758.175781 1903.214844 "/></g></svg><div><small>Arquitetura da marca</small><small>Apresentação do projeto</small></div></div>
   <nav><a href="#explore">Explorar a fachada</a><a href="#comparar">Do 3D ao real</a><a href="#luz">Dia &amp; noite</a><a href="#galeria">Galeria</a><a href="#videos">Vídeos</a></nav>
+  <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Ligar a trilha sonora" hidden><svg class="s-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="s-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg></button>
 </div></header>
 
 <main>
@@ -348,6 +378,22 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isInt
 vs.forEach(v=>{io.observe(v);v.addEventListener('click',()=>{v.play().catch(()=>{});if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()})});})();
 
 (function(){const v=document.getElementById('herov');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})();
+
+/* abertura com trilha sonora de fundo e botão de som */
+(function(){const gate=document.getElementById('gate'),a=document.getElementById('bgm'),sb=document.getElementById('snd');if(!gate||!a||!sb)return;
+const VOL=.6;let on=false,vol=0,ft=null;
+function setV(v){vol=Math.max(0,Math.min(1,v));try{a.volume=vol}catch(e){}}
+function fade(to,done){clearInterval(ft);ft=setInterval(()=>{const d=to-vol;if(Math.abs(d)<=.03){setV(to);clearInterval(ft);if(done)done();return}setV(vol+Math.sign(d)*.03)},60)}
+function ui(){sb.setAttribute('aria-pressed',on?'true':'false');const l=on?'Desligar a trilha sonora':'Ligar a trilha sonora';sb.setAttribute('aria-label',l);sb.title=l}
+function play(){on=true;ui();setV(0);const p=a.play();if(p&&p.then)p.then(()=>fade(VOL)).catch(()=>{on=false;ui()});else fade(VOL)}
+function stop(){on=false;ui();fade(0,()=>a.pause())}
+sb.onclick=()=>{on?stop():play()};
+function enter(withSound){document.body.classList.remove('gated');gate.classList.add('out');sb.hidden=false;if(withSound)play();else ui();setTimeout(()=>{gate.hidden=true},900)}
+document.getElementById('gateGo').onclick=()=>enter(true);
+document.getElementById('gateMute').onclick=()=>enter(false);
+a.addEventListener('error',()=>{clearInterval(ft);on=false;sb.hidden=true});
+document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden)a.pause();else a.play().catch(()=>{})});
+gate.hidden=false;document.body.classList.add('gated');document.getElementById('gateGo').focus({preventScroll:true});})();
 </script>
 </body>
 </html>
